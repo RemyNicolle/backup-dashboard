@@ -33,14 +33,32 @@ function render(doc) {
   const media = obs.media || {};
   const op = obs.operation || {};
 
+  if (doc.fetch_source === "unavailable" && !doc.observation) {
+    els.connectivity.textContent = "collector unreachable — no observation ever received";
+    els.identity.textContent = "unknown";
+    els.present.textContent = "unknown";
+    els.readiness.textContent = "unknown";
+    els.operation.textContent = "unknown";
+    els.observedAt.textContent = "never";
+    els.observedAge.textContent = "unknown";
+    els.stale.classList.remove("hidden");
+    return;
+  }
+
   els.connectivity.textContent = drive.reachable === true ? "connected" : (drive.reachable === false ? "unreachable" : "unknown");
-  els.identity.textContent = drive.device ? drive.device + (drive.serial ? " (serial " + drive.serial + ")" : "") : "unknown";
+  let identity = drive.device ? drive.device : "unknown";
+  if (drive.serial) identity += " (serial " + drive.serial + ")";
+  if (drive.identity_match === false) identity += " — IDENTITY MISMATCH";
+  els.identity.textContent = identity;
 
   if (media.present === true) {
     els.present.textContent = "yes";
-    els.readiness.textContent = media.ready === true ? "ready" : (media.ready === false ? "not ready" : "unknown");
+    if (media.ready === true) els.readiness.textContent = "ready";
+    else if (op.reported) els.readiness.textContent = "busy — " + op.name;
+    else if (media.ready === false) els.readiness.textContent = "not ready";
+    else els.readiness.textContent = "unknown";
   } else if (media.present === false) {
-    els.present.textContent = "no — drive is empty";
+    els.present.textContent = "no — drive is empty (ready for a new cartridge)";
     els.readiness.textContent = "n/a (no cartridge)";
   } else {
     els.present.textContent = "unknown";

@@ -61,10 +61,11 @@ def fetch_status() -> dict:
     age = (now - observed_at) if isinstance(observed_at, (int, float)) else None
     stale = age is None or age > STALE_AFTER
     return {
+        "schema": 2,
         "collected_at": observed_at,
         "age_seconds": age,
         "stale": stale,
-        "fetch_source": source,
+        "fetch_source": source,          # live | stale-cache | unavailable
         "fetched_at": now,
         "observation": payload,
         "collector_url": STATUS_URL,

@@ -96,6 +96,7 @@ class ServerTests(unittest.TestCase):
         status, body = self._get("/api/status")
         self.assertEqual(status, 200)
         doc = json.loads(body)
+        self.assertEqual(doc["schema"], 2)
         self.assertEqual(doc["fetch_source"], "live")
         self.assertFalse(doc["stale"])
         obs = doc["observation"]
