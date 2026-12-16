@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTO drive status — backup.genehetx.fr</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>LTO drive status</h1>
+  <p class="sub">Read-only observation of the tape drive on tod1. This page can never move, format or eject media.</p>
+</header>
+<main>
+  <section id="status-card" class="card">
+    <h2>Drive</h2>
+    <dl>
+      <dt>Connectivity</dt><dd id="drive-connectivity">unknown</dd>
+      <dt>Identity</dt><dd id="drive-identity">unknown</dd>
+      <dt>Cartridge present</dt><dd id="cartridge-present">unknown</dd>
+      <dt>Readiness</dt><dd id="cartridge-readiness">unknown</dd>
+      <dt>Current operation</dt><dd id="current-operation">unknown</dd>
+      <dt>Last observation</dt><dd id="observed-at">unknown</dd>
+      <dt>Observation age</dt><dd id="observed-age">unknown</dd>
+    </dl>
+    <p id="stale-banner" class="warn hidden">Observation is stale or the collector is unreachable — values below are the last known state, not a live reading.</p>
+  </section>
+  <section class="card">
+    <h2>Prepare new tape</h2>
+    <p>Guides preparation of a <em>new</em> LTO-9 cartridge. Insert a new cartridge in the drive only when the drive is empty; on first load the drive performs its own automatic media optimization (IBM documents 20–120 minutes). This page monitors that state — it never starts, rewinds or ejects anything.</p>
+    <button id="prepare-btn" type="button">Prepare new tape</button>
+  </section>
+</main>
+<dialog id="prepare-dialog">
+  <h2>Prepare new tape</h2>
+  <ol>
+    <li>Check the status card: the drive must be empty (no cartridge present).</li>
+    <li>Insert one new, unused LTO-9 cartridge (you choose and load the media — the site never does).</li>
+    <li>The drive begins automatic first-use optimization if the media is new. This page shows only what the drive reports, with elapsed time; no progress is estimated.</li>
+    <li>When the drive reports ready, the tape still needs LTFS formatting by the authorized backup service — that is a separate, later step, not part of this pilot.</li>
+  </ol>
+  <p>Current drive state: <span id="dialog-state">unknown</span></p>
+  <p>Elapsed since last observation: <span id="dialog-elapsed">unknown</span></p>
+  <form method="dialog"><button id="dialog-close" type="button">Close</button></form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>
